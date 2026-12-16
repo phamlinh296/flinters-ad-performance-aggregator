@@ -1,0 +1,13 @@
+{
+  "url": "https://media.githubusercontent.com/media/flinters-vietnam/recruitment/33c14bb/fv-sec-001-software-engineer-challenge/ad_data.csv.zip",
+  "zip_bytes": 362601631,
+  "zip_sha256": "18264bc95be8ce8fb49c219f9ea3f385071fa0f942387982ad89a55f97d90deb",
+  "entries": [
+    {
+      "name": "ad_data.csv",
+      "bytes": 1043304870,
+      "compressed_bytes": 362601431
+    }
+  ],
+  "download_seconds": 18.426
+}

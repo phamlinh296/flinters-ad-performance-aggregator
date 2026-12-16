@@ -1,0 +1,197 @@
+{
+  "fresh_directory_build": {
+    "command": ".\\mvnw.cmd -B verify",
+    "independent_empty_maven_cache": true,
+    "network_wrapper_and_dependency_resolution": true,
+    "success": true,
+    "java_test_cases": 37,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "reference_tests": {
+    "cases": 6,
+    "success": true
+  },
+  "production_source_sha256": {
+    "src/main/java/vn/flinters/challenge/CampaignRanking.java": "f3592485f1c79fb1e6662b75b2f52278e6a3a42782a7b74dc28da5fc950bdb6d",
+    "src/main/java/vn/flinters/challenge/CampaignTotals.java": "8532e3df0b8e0b427e20cade9da590c9c2254717040089de9668d2281ff3a0ae",
+    "src/main/java/vn/flinters/challenge/CsvAggregator.java": "7e222798dc331fcb4f256c865cfc538d45dc1126951f7ce2d62878ddf21f44ac",
+    "src/main/java/vn/flinters/challenge/Main.java": "eefd2420bcc86c86161be27b35a9c60dc1329fdb1b1863990c8a5ab8c3baf3a1",
+    "src/main/java/vn/flinters/challenge/ResultWriter.java": "8351bedb4d7b3fed0aa6e3a6cc7f1b2f86c2b5cd605b107d384e773c824e4320"
+  },
+  "baseline_and_rebuilt_jar_sha256": "b2692a56a83fb290f2696dbdb576b3ecfd3aeb4f8c04f0494995380f526598af",
+  "production_java_changes": false,
+  "benchmarks_reused_without_rerun": true,
+  "full_dataset_scan_reused_without_rerun": true,
+  "reuse_basis": "Production source bytes, rebuilt JAR, input identities, result bytes and historical benchmark/verification identities agree.",
+  "dataset_sha256": "4e9c87cc0b408f043917f5f7ee0101ba09899ad79f154358e9a2da374cfd60eb",
+  "original_output_sha256": {
+    "top10_ctr.csv": "f7973ca09aec8d2809521d3cbc260f46f5fb22f1180a746cbcf3f11796afb885",
+    "top10_cpa.csv": "994b89bf705417c51613fe021442b334bc88af484c63f33f920df6f91adc1b6b"
+  },
+  "prompt_history_note": "PROMPTS.md is supplied by the user for submission. These application/runtime checks do not verify its fidelity against original conversation inputs.",
+  "commands": [
+    {
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "output": "",
+      "stderr": "test_detects_wrong_membership_order_totals_and_format (test_verify.ReferenceTest.test_detects_wrong_membership_order_totals_and_format) ... ok\ntest_exact_ranking_precedes_rounding_and_zero_exclusions (test_verify.ReferenceTest.test_exact_ranking_precedes_rounding_and_zero_exclusions) ... ok\ntest_manual_fixture_and_expected_csvs (test_verify.ReferenceTest.test_manual_fixture_and_expected_csvs) ... ok\ntest_rounding_is_half_up_and_spend_is_exact (test_verify.ReferenceTest.test_rounding_is_half_up_and_spend_is_exact) ... ok\ntest_ties_and_boundary (test_verify.ReferenceTest.test_ties_and_boundary) ... ok\ntest_weighted_fixture (test_verify.ReferenceTest.test_weighted_fixture) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.055s\n\nOK"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "scripts/verify.py",
+        "--input",
+        "fixtures/manual.csv",
+        "--output",
+        "fixtures/manual-expected"
+      ],
+      "exit_code": 0,
+      "output": "{\n  \"records\": 5,\n  \"campaigns\": 3,\n  \"input_bytes\": 232,\n  \"input_sha256\": \"5fe042cca1ac380a0a2d1c7f62963dea57f5c65c806f5bfb8902732857b73914\",\n  \"output_sha256\": {\n    \"top10_ctr.csv\": \"6075e65c219dfe503ad45926d6db7acb9acc227afccba1edd577d5ab257c5190\",\n    \"top10_cpa.csv\": \"0e4b080d8a5fb1bf93e3107edeb1e4a140e77869cd3b1f6c665bce78e62694bf\"\n  },\n  \"global_totals\": {\n    \"impressions\": \"47500\",\n    \"clicks\": \"970\",\n    \"spend\": \"167.70\",\n    \"conversions\": \"39\"\n  },\n  \"elapsed_seconds\": 0.004934,\n  \"verification\": \"PASS: independently recomputed from CSV; membership, order, totals and formatted fields match\"\n}",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "java",
+        "-Xms64m",
+        "-Xmx256m",
+        "-jar",
+        "target/ad-performance-aggregator.jar",
+        "--input",
+        "fixtures/manual.csv",
+        "--output",
+        "verification-runs/manual"
+      ],
+      "exit_code": 0,
+      "output": "records=5 campaigns=3 invalid_records=0 aggregation_seconds=0.060096 ranking_and_output_seconds=0.101788 total_seconds=0.161884 heap_max_bytes=268435456",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "scripts/verify.py",
+        "--input",
+        "fixtures/manual.csv",
+        "--output",
+        "verification-runs/manual",
+        "--report",
+        "verification-runs/manual.json"
+      ],
+      "exit_code": 0,
+      "output": "{\n  \"records\": 5,\n  \"campaigns\": 3,\n  \"input_bytes\": 232,\n  \"input_sha256\": \"5fe042cca1ac380a0a2d1c7f62963dea57f5c65c806f5bfb8902732857b73914\",\n  \"output_sha256\": {\n    \"top10_ctr.csv\": \"4b540fcfcaf2314552a56e3cf272194a91235c4b4808fb7a013a3df7f1651483\",\n    \"top10_cpa.csv\": \"3121aea24e22a588c15d41ce2a8618edd9f1f65ccd00d3240db3969edafaa252\"\n  },\n  \"global_totals\": {\n    \"impressions\": \"47500\",\n    \"clicks\": \"970\",\n    \"spend\": \"167.70\",\n    \"conversions\": \"39\"\n  },\n  \"elapsed_seconds\": 0.008105,\n  \"verification\": \"PASS: independently recomputed from CSV; membership, order, totals and formatted fields match\"\n}",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "java",
+        "-Xms64m",
+        "-Xmx256m",
+        "-jar",
+        "target/ad-performance-aggregator.jar",
+        "--input",
+        "fixtures/manual.csv",
+        "--output",
+        "verification-runs/manual"
+      ],
+      "exit_code": 0,
+      "output": "records=5 campaigns=3 invalid_records=0 aggregation_seconds=0.054625 ranking_and_output_seconds=0.097005 total_seconds=0.151630 heap_max_bytes=268435456",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "scripts/verify.py",
+        "--input",
+        "fixtures/weighted.csv",
+        "--output",
+        "fixtures/weighted-expected"
+      ],
+      "exit_code": 0,
+      "output": "{\n  \"records\": 2,\n  \"campaigns\": 1,\n  \"input_bytes\": 104,\n  \"input_sha256\": \"1e7eb24e0f31f9c509c915e44d6acec11091b02acb6d21e6396e62b3bce3f90b\",\n  \"output_sha256\": {\n    \"top10_ctr.csv\": \"41a794b9f946355de5648cef114dde430a3dc5ac7050c08a468eee899958d290\",\n    \"top10_cpa.csv\": \"41a794b9f946355de5648cef114dde430a3dc5ac7050c08a468eee899958d290\"\n  },\n  \"global_totals\": {\n    \"impressions\": \"100\",\n    \"clicks\": \"5\",\n    \"spend\": \"18.00\",\n    \"conversions\": \"10\"\n  },\n  \"elapsed_seconds\": 0.005592,\n  \"verification\": \"PASS: independently recomputed from CSV; membership, order, totals and formatted fields match\"\n}",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "java",
+        "-Xms64m",
+        "-Xmx256m",
+        "-jar",
+        "target/ad-performance-aggregator.jar",
+        "--input",
+        "fixtures/weighted.csv",
+        "--output",
+        "verification-runs/weighted"
+      ],
+      "exit_code": 0,
+      "output": "records=2 campaigns=1 invalid_records=0 aggregation_seconds=0.059206 ranking_and_output_seconds=0.103370 total_seconds=0.162576 heap_max_bytes=268435456",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "scripts/verify.py",
+        "--input",
+        "fixtures/weighted.csv",
+        "--output",
+        "verification-runs/weighted",
+        "--report",
+        "verification-runs/weighted.json"
+      ],
+      "exit_code": 0,
+      "output": "{\n  \"records\": 2,\n  \"campaigns\": 1,\n  \"input_bytes\": 104,\n  \"input_sha256\": \"1e7eb24e0f31f9c509c915e44d6acec11091b02acb6d21e6396e62b3bce3f90b\",\n  \"output_sha256\": {\n    \"top10_ctr.csv\": \"d71bf4be46b2d515767075282add62f7ffc825731bba3470854ba108bb4d2dc1\",\n    \"top10_cpa.csv\": \"d71bf4be46b2d515767075282add62f7ffc825731bba3470854ba108bb4d2dc1\"\n  },\n  \"global_totals\": {\n    \"impressions\": \"100\",\n    \"clicks\": \"5\",\n    \"spend\": \"18.00\",\n    \"conversions\": \"10\"\n  },\n  \"elapsed_seconds\": 0.016674,\n  \"verification\": \"PASS: independently recomputed from CSV; membership, order, totals and formatted fields match\"\n}",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "java",
+        "-Xms64m",
+        "-Xmx256m",
+        "-jar",
+        "target/ad-performance-aggregator.jar",
+        "--input",
+        "fixtures/weighted.csv",
+        "--output",
+        "verification-runs/weighted"
+      ],
+      "exit_code": 0,
+      "output": "records=2 campaigns=1 invalid_records=0 aggregation_seconds=0.055345 ranking_and_output_seconds=0.103504 total_seconds=0.158848 heap_max_bytes=268435456",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "java",
+        "-jar",
+        "target/ad-performance-aggregator.jar",
+        "--help"
+      ],
+      "exit_code": 0,
+      "output": "Usage: java -jar ad-performance-aggregator.jar --input <csv> --output <directory>",
+      "stderr": ""
+    }
+  ],
+  "validation_notes": [
+    "The first final-check harness assertion misread the UTF-16LE PowerShell build log as UTF-8; corrected the log decoder and confirmed the existing successful 37-test build. No application test failed."
+  ],
+  "ci": "Workflow added; hosted execution not performed.",
+  "docker": "Deferred: client 28.0.4 installed but no reachable Docker engine; no image build/execution.",
+  "submission_prompt_file": {
+    "bytes": 16540,
+    "sha256": "b736d805731429378887c982f43b4604ec6db5b576f5e0c5deeaede1ea63a938"
+  }
+}

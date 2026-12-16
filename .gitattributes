@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.java text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.csv -text
+PROMPTS.md -text
+mvnw text eol=lf
+mvnw.cmd text eol=crlf

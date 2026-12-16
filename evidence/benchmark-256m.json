@@ -1,0 +1,182 @@
+{
+  "input": {
+    "bytes": 1043304870,
+    "sha256": "4e9c87cc0b408f043917f5f7ee0101ba09899ad79f154358e9a2da374cfd60eb"
+  },
+  "jar_sha256": "b2692a56a83fb290f2696dbdb576b3ecfd3aeb4f8c04f0494995380f526598af",
+  "heap_limit_mib": 256,
+  "heap_initial_mib": 64,
+  "os": "Windows-11-10.0.26300-SP0",
+  "logical_processors": 16,
+  "processor_identifier": "AMD64 Family 25 Model 116 Stepping 1, AuthenticAMD",
+  "java_version": "java version \"21.0.2\" 2024-01-16 LTS\nJava(TM) SE Runtime Environment (build 21.0.2+13-LTS-58)\nJava HotSpot(TM) 64-Bit Server VM (build 21.0.2+13-LTS-58, mixed mode, sharing)",
+  "methodology": "Input hashed before timing; one discarded full-file fresh-JVM run primes OS cache. Each measured run starts a new JVM: startup and within-run JIT/GC are included. No persistent JVM or isolated steady-state JIT measurement. Cache residency is not guaranteed. Runs sequential; no verifier running concurrently.",
+  "memory_metric": "Windows GetProcessMemoryInfo PeakWorkingSetSize, queried every 50ms and after exit with retained process handle; if final query fails this is an observed lower bound. Not JVM heap usage or heap limit.",
+  "discarded_run": {
+    "label": "heap256-cache-prime",
+    "command": [
+      "C:\\Program Files\\Java\\jdk-21\\bin\\java.exe",
+      "-Xms64m",
+      "-Xmx256m",
+      "-Xlog:gc:file=benchmark-runs/heap256-cache-prime-gc.log:time,level,tags",
+      "-jar",
+      "target\\ad-performance-aggregator.jar",
+      "--input",
+      "ad_data.csv",
+      "--output",
+      "benchmark-runs\\heap256-cache-prime"
+    ],
+    "wall_seconds": 28.640023,
+    "application_stats": {
+      "records": "26843544",
+      "campaigns": "50",
+      "invalid_records": "0",
+      "aggregation_seconds": "28.297179",
+      "ranking_and_output_seconds": "0.101806",
+      "total_seconds": "28.398984",
+      "heap_max_bytes": "268435456"
+    },
+    "peak_working_set_bytes": 123973632,
+    "memory_final_query_succeeded": true,
+    "output_sha256": {
+      "top10_ctr.csv": "f7973ca09aec8d2809521d3cbc260f46f5fb22f1180a746cbcf3f11796afb885",
+      "top10_cpa.csv": "994b89bf705417c51613fe021442b334bc88af484c63f33f920df6f91adc1b6b"
+    },
+    "records_per_second_wall": 937273.8217609056,
+    "mib_per_second_wall": 34.74065128201452,
+    "gc": {
+      "pause_events": 584,
+      "full_gc_events": 0,
+      "sum_reported_pause_ms": 359.914,
+      "max_reported_pause_ms": 3.871,
+      "scope": "Sum of logged GC pause durations; excludes concurrent GC CPU and allocation cost"
+    }
+  },
+  "runs": [
+    {
+      "label": "heap256-run1",
+      "command": [
+        "C:\\Program Files\\Java\\jdk-21\\bin\\java.exe",
+        "-Xms64m",
+        "-Xmx256m",
+        "-Xlog:gc:file=benchmark-runs/heap256-run1-gc.log:time,level,tags",
+        "-jar",
+        "target\\ad-performance-aggregator.jar",
+        "--input",
+        "ad_data.csv",
+        "--output",
+        "benchmark-runs\\heap256-run1"
+      ],
+      "wall_seconds": 28.67085,
+      "application_stats": {
+        "records": "26843544",
+        "campaigns": "50",
+        "invalid_records": "0",
+        "aggregation_seconds": "28.346100",
+        "ranking_and_output_seconds": "0.103701",
+        "total_seconds": "28.449801",
+        "heap_max_bytes": "268435456"
+      },
+      "peak_working_set_bytes": 129888256,
+      "memory_final_query_succeeded": true,
+      "output_sha256": {
+        "top10_ctr.csv": "f7973ca09aec8d2809521d3cbc260f46f5fb22f1180a746cbcf3f11796afb885",
+        "top10_cpa.csv": "994b89bf705417c51613fe021442b334bc88af484c63f33f920df6f91adc1b6b"
+      },
+      "records_per_second_wall": 936266.0583527434,
+      "mib_per_second_wall": 34.70329788930804,
+      "gc": {
+        "pause_events": 584,
+        "full_gc_events": 0,
+        "sum_reported_pause_ms": 359.644,
+        "max_reported_pause_ms": 3.737,
+        "scope": "Sum of logged GC pause durations; excludes concurrent GC CPU and allocation cost"
+      }
+    },
+    {
+      "label": "heap256-run2",
+      "command": [
+        "C:\\Program Files\\Java\\jdk-21\\bin\\java.exe",
+        "-Xms64m",
+        "-Xmx256m",
+        "-Xlog:gc:file=benchmark-runs/heap256-run2-gc.log:time,level,tags",
+        "-jar",
+        "target\\ad-performance-aggregator.jar",
+        "--input",
+        "ad_data.csv",
+        "--output",
+        "benchmark-runs\\heap256-run2"
+      ],
+      "wall_seconds": 28.695407,
+      "application_stats": {
+        "records": "26843544",
+        "campaigns": "50",
+        "invalid_records": "0",
+        "aggregation_seconds": "28.383883",
+        "ranking_and_output_seconds": "0.104873",
+        "total_seconds": "28.488756",
+        "heap_max_bytes": "268435456"
+      },
+      "peak_working_set_bytes": 123416576,
+      "memory_final_query_succeeded": true,
+      "output_sha256": {
+        "top10_ctr.csv": "f7973ca09aec8d2809521d3cbc260f46f5fb22f1180a746cbcf3f11796afb885",
+        "top10_cpa.csv": "994b89bf705417c51613fe021442b334bc88af484c63f33f920df6f91adc1b6b"
+      },
+      "records_per_second_wall": 935464.8386977704,
+      "mib_per_second_wall": 34.673600172389605,
+      "gc": {
+        "pause_events": 583,
+        "full_gc_events": 0,
+        "sum_reported_pause_ms": 348.567,
+        "max_reported_pause_ms": 3.173,
+        "scope": "Sum of logged GC pause durations; excludes concurrent GC CPU and allocation cost"
+      }
+    },
+    {
+      "label": "heap256-run3",
+      "command": [
+        "C:\\Program Files\\Java\\jdk-21\\bin\\java.exe",
+        "-Xms64m",
+        "-Xmx256m",
+        "-Xlog:gc:file=benchmark-runs/heap256-run3-gc.log:time,level,tags",
+        "-jar",
+        "target\\ad-performance-aggregator.jar",
+        "--input",
+        "ad_data.csv",
+        "--output",
+        "benchmark-runs\\heap256-run3"
+      ],
+      "wall_seconds": 28.770456,
+      "application_stats": {
+        "records": "26843544",
+        "campaigns": "50",
+        "invalid_records": "0",
+        "aggregation_seconds": "28.448686",
+        "ranking_and_output_seconds": "0.109990",
+        "total_seconds": "28.558676",
+        "heap_max_bytes": "268435456"
+      },
+      "peak_working_set_bytes": 124198912,
+      "memory_final_query_succeeded": true,
+      "output_sha256": {
+        "top10_ctr.csv": "f7973ca09aec8d2809521d3cbc260f46f5fb22f1180a746cbcf3f11796afb885",
+        "top10_cpa.csv": "994b89bf705417c51613fe021442b334bc88af484c63f33f920df6f91adc1b6b"
+      },
+      "records_per_second_wall": 933024.6277640339,
+      "mib_per_second_wall": 34.58315219962512,
+      "gc": {
+        "pause_events": 583,
+        "full_gc_events": 0,
+        "sum_reported_pause_ms": 370.022,
+        "max_reported_pause_ms": 2.739,
+        "scope": "Sum of logged GC pause durations; excludes concurrent GC CPU and allocation cost"
+      }
+    }
+  ],
+  "median_wall_seconds": 28.695407,
+  "median_application_seconds": 28.488756,
+  "median_records_per_second_wall": 935464.8386977704,
+  "median_mib_per_second_wall": 34.673600172389605,
+  "max_peak_working_set_bytes": 129888256
+}

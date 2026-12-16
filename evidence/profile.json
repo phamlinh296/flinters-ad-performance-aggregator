@@ -1,0 +1,118 @@
+{
+  "purpose": "Phase 2 full streaming inspection; no production implementation or benchmark",
+  "command": "python fv-sec-001-software-engineer-challenge/generator/analysis/profile_dataset.py",
+  "python": "3.14.5 (tags/v3.14.5:5607950, May 10 2026, 10:43:50) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "scope": "complete ZIP CSV member",
+  "csv_member": "ad_data.csv",
+  "csv_bytes": 1043304870,
+  "header": [
+    "campaign_id",
+    "date",
+    "impressions",
+    "clicks",
+    "spend",
+    "conversions"
+  ],
+  "utf8_decode": "strict",
+  "bom": false,
+  "prefix_4096_has_crlf": true,
+  "prefix_4096_has_quotes": false,
+  "sample_records": [
+    [
+      "CMP025",
+      "2025-04-18",
+      "3653",
+      "60",
+      "64.29",
+      "2"
+    ],
+    [
+      "CMP020",
+      "2025-05-03",
+      "24465",
+      "764",
+      "1394.62",
+      "42"
+    ],
+    [
+      "CMP019",
+      "2025-02-05",
+      "7214",
+      "236",
+      "135.93",
+      "21"
+    ],
+    [
+      "CMP046",
+      "2025-06-04",
+      "10631",
+      "201",
+      "298.82",
+      "18"
+    ],
+    [
+      "CMP044",
+      "2025-03-26",
+      "31942",
+      "964",
+      "744.4",
+      "37"
+    ]
+  ],
+  "records": 26843544,
+  "unique_valid_campaigns": 50,
+  "campaign_frequency": {
+    "min": 535157,
+    "max": 539392,
+    "median": 536967
+  },
+  "date_range": [
+    "2025-01-01",
+    "2025-06-30"
+  ],
+  "numeric_ranges": {
+    "impressions": [
+      1000,
+      50000
+    ],
+    "clicks": [
+      5,
+      2499
+    ],
+    "spend": [
+      "0.5",
+      "4976.81"
+    ],
+    "conversions": [
+      0,
+      249
+    ]
+  },
+  "spend_decimal_places": {
+    "2": 24158955,
+    "1": 2684589
+  },
+  "empty_fields": {},
+  "negative_values": {},
+  "errors": {},
+  "error_examples": [],
+  "csv_or_encoding_error": null,
+  "observations": {
+    "zero_conversions_records": 326361
+  },
+  "aggregate_totals": {
+    "impressions": 684559036399,
+    "clicks": 18810677438,
+    "spend": "19754958914.55",
+    "conversions": 1021132999
+  },
+  "campaigns_zero_total_impressions": 0,
+  "campaigns_zero_total_conversions": 0,
+  "largest_campaign_integer_totals": {
+    "impressions": 13752458089,
+    "clicks": 378006106,
+    "conversions": 20528171
+  },
+  "inspection_seconds_not_application_benchmark": 319.54
+}

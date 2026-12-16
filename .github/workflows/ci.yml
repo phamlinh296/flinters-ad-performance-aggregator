@@ -1,0 +1,30 @@
+name: Build and verify
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    env:
+      MAVEN_USER_HOME: ${{ github.workspace }}/.maven-cache
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Build and Java tests
+        run: .\mvnw.cmd -B verify
+      - name: Independent reference tests
+        run: python -B -m unittest discover -s scripts -p 'test_*.py' -v
+      - name: Verify executable on small fixtures
+        run: |
+          foreach ($fixture in @('manual', 'weighted')) {
+            java -jar target/ad-performance-aggregator.jar --input "fixtures/$fixture.csv" --output "verification-runs/$fixture"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            python -B scripts/verify.py --input "fixtures/$fixture.csv" --output "verification-runs/$fixture"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }

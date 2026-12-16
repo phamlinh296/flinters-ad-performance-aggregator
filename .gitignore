@@ -1,0 +1,14 @@
+/target/
+/.maven-cache/
+/data/
+/benchmark-runs/
+/verification-runs/
+/ad_data.csv
+/ad_data.csv.zip
+__pycache__/
+*.py[cod]
+*.tmp
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

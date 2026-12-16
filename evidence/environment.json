@@ -1,0 +1,9 @@
+{
+  "os": "Windows-11-10.0.26300-SP0",
+  "physical_memory_bytes": 33585242112,
+  "java_version_observed": "21.0.2",
+  "processor_identifier": "AMD64 Family 25 Model 116 Stepping 1, AuthenticAMD",
+  "logical_processors": 16,
+  "cpu_model_from_registry": "AMD Ryzen 7 PRO 7840HS w/ Radeon 780M Graphics",
+  "scope": "Environment of the preserved original-dataset benchmark, not a new measurement."
+}

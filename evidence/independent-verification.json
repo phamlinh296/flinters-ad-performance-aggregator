@@ -1,0 +1,18 @@
+{
+  "records": 26843544,
+  "campaigns": 50,
+  "input_bytes": 1043304870,
+  "input_sha256": "4e9c87cc0b408f043917f5f7ee0101ba09899ad79f154358e9a2da374cfd60eb",
+  "output_sha256": {
+    "top10_ctr.csv": "f7973ca09aec8d2809521d3cbc260f46f5fb22f1180a746cbcf3f11796afb885",
+    "top10_cpa.csv": "994b89bf705417c51613fe021442b334bc88af484c63f33f920df6f91adc1b6b"
+  },
+  "global_totals": {
+    "impressions": "684559036399",
+    "clicks": "18810677438",
+    "spend": "19754958914.55",
+    "conversions": "1021132999"
+  },
+  "elapsed_seconds": 349.056266,
+  "verification": "PASS: independently recomputed from CSV; membership, order, totals and formatted fields match"
+}
